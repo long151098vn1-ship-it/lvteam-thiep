@@ -1,7 +1,10 @@
 // Phần chạy chung cho mọi mẫu thiệp
 const T = window.THIEP, $ = s => document.querySelector(s), tao = (t, p = {}, ...c) => { const e = Object.assign(document.createElement(t), p); e.append(...c); return e; };
 document.body.insertAdjacentHTML("beforeend", '<button id="nhac" hidden aria-label="Bật hoặc tắt nhạc">♪</button><dialog id="to"><img alt="Ảnh cưới"></dialog>');
-if (new URLSearchParams(location.search).has("xem")) document.body.insertAdjacentHTML("beforeend", '<a id="ve" href="index.html#chon">‹ Mẫu khác</a>');
+if (new URLSearchParams(location.search).has("xem")) { document.body.insertAdjacentHTML("beforeend", '<a id="ve" href="index.html#chon">‹ Mẫu khác</a>');
+  // Xem mẫu: mỗi lần mở một mẫu là sang bài kế tiếp trong 10 bài, hết thì quay vòng. Thiệp thật không vào đây nên giữ đúng bài khách chọn
+  let bai = 0; try { bai = Number(localStorage.getItem("baiXem") ?? Math.floor(Math.random() * 10)) || 0; localStorage.setItem("baiXem", (bai + 1) % 10); } catch { bai = Math.floor(Math.random() * 10); }
+  if (window.THIEP && THIEP.nhac) THIEP.nhac = "N" + String(bai % 10 + 1).padStart(2, "0"); }
 // Các khối giống nhau ở mọi mẫu: trang mẫu chỉ cần đặt <div data-khoi="..."></div>
 const en = t => `<small class="en" lang="en">${t}</small>`;
 const KHOI = {

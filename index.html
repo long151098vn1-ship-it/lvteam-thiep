@@ -75,6 +75,12 @@ header p{font-size:19px;line-height:1.6;color:#d3d0c6;max-width:32em;margin:0 au
 .cuoi{position:relative;z-index:2;height:62vh;min-height:380px;display:flex;justify-content:center;align-items:flex-start;padding:9vh 24px 0;overflow:hidden}
 .cuoi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)}
 .cuoi p{position:relative;font-weight:200;font-size:clamp(30px,4.2vw,52px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 1px 24px rgba(0,0,0,.6)}
+.lh{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 30px;z-index:1;background:linear-gradient(transparent,rgba(18,23,19,.72) 55%)}
+.lh ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px}
+.lh a{display:flex;align-items:center;gap:9px;min-height:44px;color:#e6e2d6;text-decoration:none;font-size:17px;font-weight:300;font-variant-numeric:lining-nums;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.lh a:hover{color:#fff}.lh a:focus-visible{outline:2px solid #e9dcc0;outline-offset:3px}
+.lh svg{width:19px;height:19px;flex:none;fill:none;stroke:#d9c79f;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.cuoi{height:auto;min-height:640px}.lh ul{display:grid;width:max-content;max-width:100%;gap:0}.lh a{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.anh::after,.dau img,.dau video,.xuong svg{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -94,7 +100,7 @@ header p{font-size:19px;line-height:1.6;color:#d3d0c6;max-width:32em;margin:0 au
   <p class="cach">Bạn nhắn cho LV TEAM mã thiệp và mã nhạc nha. Ví dụ: LV02, N05.<small class="en" lang="en">Just send us your card and song codes</small></p>
   <p class="nguon">Nhạc: Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, đã chỉnh âm lượng và độ dài</p>
 </main>
-<div class="cuoi"><img src="bia/cuoi-trang.webp" alt="" loading="lazy"><p lang="en">“Your feelings&nbsp;- Our&nbsp;story.”</p></div>
+<div class="cuoi"><img src="bia/cuoi-trang.webp" alt="" loading="lazy"><p lang="en">“Your feelings&nbsp;- Our&nbsp;story.”</p><footer class="lh"><ul><li><a href="tel:0398572998"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5 9.4 4l1.2 4-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2 4 1.2.5 2.9a2 2 0 0 1-2 2.4A15.9 15.9 0 0 1 4.100 5.500a2 2 0 0 1 2.400-2z"/></svg>039 857 2998</a></li><li><a href="https://www.facebook.com/LVTEAM.PSCAT" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c5 0 8.500 3.600 8.500 8.100s-3.500 8.100-8.500 8.100c-.9 0-1.800-.1-2.600-.3L6.500 21v-2.900c-1.900-1.500-3-3.800-3-6.500 0-4.500 3.500-8.100 8.500-8.100z"/><path d="m7.600 13.500 3-3.200 2.700 2 3.100-2"/></svg>LV Team - Phóng Sự Cưới Ấn Tượng</a></li><li><a href="https://www.instagram.com/lvteamfoto_film/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.900 7.100h.01"/></svg>lvteamfoto_film</a></li><li><a href="mailto:info.lvteam@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>info.lvteam@gmail.com</a></li><li><a href="http://lvteam.vn/bio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/></svg>lvteam.vn/bio</a></li></ul></footer></div>
 <script src="nhac.js"></script>
 <script>
 // Thêm mẫu: thêm 1 tên vào cuối danh sách, rồi thêm mau-N.html và bia/N.webp (N = thứ tự trong danh sách)
