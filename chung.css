@@ -89,3 +89,4 @@ form .nut{margin:4px 0 0}
 .goi a:hover{background:var(--dong);color:var(--tren)}
 
 .may .ho:has(>p:only-child){display:block;text-align:center}
+.may .ho>p{min-width:0}.may .ho span{display:block;text-wrap:balance}

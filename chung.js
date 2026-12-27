@@ -102,3 +102,7 @@ if (LH.length) $("#xn").after(tao("div", {className: "goi"}, tao("p", {textConte
 // Tên dài thì tự thu nhỏ cho vừa bề ngang
 const vua = () => document.querySelectorAll(".bia h1").forEach(h => { h.style.fontSize = ""; const P = h.closest(".bia"), rong = P.clientWidth * .86; let c = parseFloat(getComputedStyle(h).fontSize); for (let i = 0; i < 40 && [...h.querySelectorAll("span")].some(x => { const r = document.createRange(); r.selectNodeContents(x); return r.getBoundingClientRect().width > Math.min(rong, h.clientWidth * 1.02); }); i++) h.style.fontSize = (c *= .96) + "px"; });
 document.fonts.ready.then(vua); addEventListener("resize", vua);
+
+// Tên ba mẹ: mỗi người gọn một dòng, dài thì thu nhỏ dần, quá dài mới xuống dòng
+const vuaHo = () => { const S = [...document.querySelectorAll(".ho [data-t]")]; if (!S.length) return; S.forEach(s => { s.style.fontSize = ""; s.style.whiteSpace = "pre"; }); let c = parseFloat(getComputedStyle(S[0]).fontSize); const tran = () => S.some(s => s.scrollWidth > s.clientWidth + 1); while (tran() && c > 15) { c -= .5; S.forEach(s => s.style.fontSize = c + "px"); } if (tran()) S.forEach(s => { s.style.whiteSpace = ""; s.style.fontSize = ""; }); };
+document.fonts.ready.then(vuaHo); addEventListener("resize", vuaHo);
