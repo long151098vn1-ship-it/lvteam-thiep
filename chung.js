@@ -68,7 +68,7 @@ if ($("#sCao") && !T.anhCao) $("#sCao").hidden = true; else if ($("#oval")) {
 const an = (id, co) => { if ($(id)) $(id).hidden = !co; return $(id) && co; };
 an("#sLich", T.lichTrinh.length); T.lichTrinh.forEach(([g, t, m, e]) => $("#sLich ol").append(tao("li", {}, tao("time", {textContent: g}), tao("div", {}, tao("b", {textContent: t}), ...enEl(e || dich(t)), tao("span", {className: "nho", textContent: m})))));
 document.querySelectorAll("[data-nha]").forEach(a => { const d = T[a.dataset.nha]; if (!d) return a.remove(); a.textContent = d; a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(d); });   // địa chỉ nhà hai bên, trống thì ẩn
-an("#sNoi", T.diaDiem); if (T.diaDiem) { $("#noiTen").textContent = T.diaDiem.ten; $("#noiDc").textContent = T.diaDiem.diaChi; $("#noiMap").href = T.diaDiem.banDo || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(T.diaDiem.ten + " " + T.diaDiem.diaChi); }
+const coNoi = T.diaDiem && (T.diaDiem.ten || T.diaDiem.diaChi); an("#sNoi", coNoi); if (coNoi) { $("#noiTen").textContent = T.diaDiem.ten; $("#noiDc").textContent = T.diaDiem.diaChi; $("#noiMap").href = T.diaDiem.banDo || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(T.diaDiem.ten + " " + T.diaDiem.diaChi); }
 if (an("#sMau", T.trangPhuc.length)) T.trangPhuc.forEach(m => { const i = tao("i"); i.style.background = m; $(".mau").append(i); });
 an("#sAnh", T.album.length); T.album.forEach(a => $(".luoi").append(tao("button", {ariaLabel: "Xem ảnh lớn", onclick() { $("#to img").src = a; $("#to").showModal(); }}, tao("img", {src: a, alt: ""}))));
 // CHUẨN 12 TẤM CHO MỌI MẪU: 1 ảnh chính (dọc) + album 11 tấm (8 dọc, 3 ngang). Album tự xếp: 2 dọc, 1 ngang, 2 dọc, 1 ngang... nên luôn kín lưới
@@ -79,6 +79,11 @@ document.querySelectorAll(".luoi img").forEach(i => i.complete ? xep() : i.addEv
 $("#to").onclick = () => $("#to").close();
 an("#sMung", T.mungCuoi.length); T.mungCuoi.forEach(k => $("#tk").append(tao("div", {className: "tk"}, tao("b", {textContent: k.ai}, ...enEl(dich(k.ai))), ...(k.qr ? [tao("img", {src: k.qr, alt: "Mã QR " + k.ai})] : []), tao("p", {textContent: k.nganHang}), tao("p", {textContent: k.so}), tao("p", {textContent: k.ten}),
   tao("button", {className: "sao", textContent: "Sao chép số tài khoản", async onclick() { try { await navigator.clipboard.writeText(k.so); this.textContent = "Đã sao chép"; } catch { this.textContent = "Không sao chép được, bạn giữ vào số để chép nhé"; } }}))));
+
+// QUY TẮC: khách không gửi thông tin nào thì bỏ hẳn phần đó, không để lại tiêu đề hay dải màu trống
+document.querySelectorAll(".ho").forEach(h => { [...h.children].forEach(p => { if (![...p.querySelectorAll("[data-t], a")].some(x => x.textContent.trim())) p.remove(); }); if (!h.children.length) h.remove(); });
+document.querySelectorAll(".ngo, .ngoen").forEach(p => { if (!p.textContent.trim()) p.remove(); });
+document.querySelectorAll(".may section:not(.bia)").forEach(k => { const co = e => !e.hidden && (e.matches("img, canvas, form") || (e.children.length ? [...e.children].some(co) : !!e.textContent.trim())); if (![...k.children].some(co)) k.hidden = true; });
 
 // Xác nhận tham dự
 $("#xn").onchange = e => { if (e.target.name === "den") $("#oSo").hidden = e.target.value === "khong"; };

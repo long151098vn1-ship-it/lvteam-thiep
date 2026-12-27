@@ -38,14 +38,14 @@ li button.chac{color:#f0a493}
 </head>
 <body>
 <main>
-  <header><h1 id="ten">Khách mời</h1><small class="en" lang="en">Your guest list</small></header>
+  <header><h1 id="ten">Khách mời</h1><p style="margin-top:10px">Xác nhận thông tin khách tham dự</p><small class="en" lang="en">Your guest list</small></header>
   <div class="tong"><div><b id="n1">0</b>người sẽ đến</div><div><b id="n2">0</b>lời xác nhận</div><div><b id="n3">0</b>khách bận</div></div>
   <div class="loc"><button data-l="" class="on">Tất cả</button><button data-l="co">Sẽ đến</button><button data-l="khong">Bận</button><button id="tai">Tải về Excel</button></div>
   <p id="bao" role="status">Đang tải…</p><ul id="ds"></ul>
   <p class="ghi">Link này chỉ dành cho hai bạn, đừng gửi cho khách mời nhé. Lời xác nhận mới có thể hiện chậm khoảng một phút.</p>
 </main>
 <script>
-const $ = s => document.querySelector(s), [, slug, , khoa] = location.pathname.split("/"), API = `/api/khach/${slug}/${khoa}`; let D = [], loc = "";
+const $ = s => document.querySelector(s), [, slug, khoa] = location.pathname.match(/^\/khach-tham-du-(.+)-([a-z0-9]+)\/?$/) || location.pathname.match(/^\/([^/]+)\/khach\/([^/]+)/) || [], API = `/api/khach/${slug}/${khoa}`; let D = [], loc = "";
 const gio = t => new Date(t).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
 const the = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
 function ve() {

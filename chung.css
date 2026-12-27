@@ -87,3 +87,5 @@ form .nut{margin:4px 0 0}
 .may .goi ul li b{font-size:21px;margin:0;min-width:74px;text-align:left}
 .goi a,.goi i{font-style:normal;font-size:18px;line-height:1.25;color:var(--dong);text-decoration:none;border:1px solid var(--dong);border-radius:var(--bn,3px);padding:10px 20px;min-width:76px;text-align:center}
 .goi a:hover{background:var(--dong);color:var(--tren)}
+
+.may .ho:has(>p:only-child){display:block;text-align:center}
