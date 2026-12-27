@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp cưới</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+:root{--giay:#faf5ec;--muc:#2f4f50;--nhat:#5a7170;--dong:#3f6c6c;--tren:#fbf8ee;--o:#fffcf4;--vien:#c4b9a2;--ngoai:#6b8c8a;--tua:"Cormorant Upright",serif}
+.la{background:#4c7977;color:#fbf8ee;--nhat:#e6e6d3}
+.hong{background:#ecc9c4;--vien:#a9877a;--nhat:#6a5148;--muc:#4c3b33;color:#4c3b33}
+.bia{height:100vh;height:100svh;min-height:640px;padding:0 25%;display:flex;flex-direction:column;justify-content:center;background:url(hinh/cong-sen.webp) center/100% 100%}
+.bia h1{font-family:var(--tua);font-weight:300;font-size:clamp(56px,17vw,78px);line-height:1.02;margin:20px -12% 22px}
+.bia h1 small{display:block;font-size:.5em}
+.bia .ngay{font-size:22px;line-height:1.35}
+.bia .en{font-size:17px}
+#mo{perspective:1600px}
+.canh{position:absolute;top:0;bottom:0;width:50%;transition:transform 2.1s cubic-bezier(.55,0,.25,1),opacity .5s 1.6s;filter:drop-shadow(0 0 10px rgba(50,45,30,.5))}
+.canh::before{content:"";position:absolute;inset:0;background:url(hinh/canh-cong.webp) 0 0/200% 100%}
+.canh.t{left:0;transform-origin:0 50%;z-index:2}.canh.p{right:0;transform-origin:100% 50%}.canh.p::before{background-position:100% 0}
+.b1 .canh.t{transform:rotateY(-108deg);opacity:0}.b1 .canh.p{transform:rotateY(108deg);opacity:0}
+#sap{position:absolute;right:0;top:50%;width:min(46vw,200px);aspect-ratio:1;transform:translate(50%,-50%);background:url(hinh/dia-su.webp) center/contain no-repeat;filter:drop-shadow(0 5px 6px rgba(30,40,20,.5));display:grid;place-items:center}
+#chuLong{font-family:var(--tua);font-size:min(12vw,52px);line-height:1;color:#2f4f50;padding-bottom:.1em}
+.dia{container-type:inline-size;width:min(112%,372px);aspect-ratio:1;margin:0 -6%;justify-self:center;background:url(hinh/dia-su.webp) center/contain no-repeat;color:#2f4f50;--nhat:#5a7170;display:flex;flex-direction:column;justify-content:center;padding:0 20% 6px;filter:drop-shadow(0 9px 12px rgba(30,40,20,.45))}
+.dia h2{font-size:12.6cqw;margin:0 -10% 8px}.dia h2 .en{font-size:7.8cqw;margin-top:2px}.dia .so b{font-size:12.6cqw;font-weight:400}.dia .so span{font-size:7.4cqw;line-height:1.15}.dia .so .en{font-size:7cqw}
+.oval{width:min(74%,280px);aspect-ratio:3/4.3;border-radius:999px 999px 0 0;border:12px solid #ecc9c4;box-shadow:0 0 0 2px #2f4f50,inset 0 0 0 2px #2f4f50,0 10px 20px rgba(30,40,20,.45);margin-top:64px}
+#nhanCao{margin-top:20px;font-size:19px}
+.sen{display:block;width:100%;margin-bottom:-1px}
+.vom{background:#faf5ec;color:#2f4f50;--nhat:#5a7170;border-radius:999px 999px 0 0;padding:120px 26px 54px;box-shadow:0 0 0 8px #ecc9c4,0 0 0 10px #2f4f50}
+.the{background:#faf5ec;color:#2f4f50;--nhat:#5a7170;padding:44px 18px 40px;box-shadow:0 10px 20px rgba(30,40,20,.4),inset 0 0 0 7px #faf5ec,inset 0 0 0 8px #d6b4a4}
+footer{padding-top:70px;text-align:center}
+footer p{font-family:var(--tua);font-weight:300;font-size:50px;line-height:1.1}footer .nho{font-family:var(--serif);font-size:17px;margin:12px 0 34px}
+</style>
+</head>
+<body class="khoa">
+<div class="may" id="may">
+  <section class="bia"><div class="chu"><p id="loiMo"></p><h1><span data-t="coDau"></span><small>&amp;</small><span data-t="chuRe"></span></h1><p class="ngay" id="ngay"></p><p class="nho" id="amLich"></p></div></section>
+  <section class="la" id="sCao"><div class="dia" data-khoi="dem"></div><div data-khoi="cao"></div></section>
+  <section data-khoi="ho"></section>
+  <section class="hong" id="sLich" data-khoi="lich"></section>
+  <section class="la" id="sNoi" style="padding-bottom:0;overflow:hidden"><div class="vom" data-khoi="noi"></div></section>
+  <section id="sAnh" style="padding-left:14px;padding-right:14px" data-khoi="anh"></section>
+  <section class="la" id="sMung"><img class="sen" src="hinh/dam-sen.webp" alt=""><div class="the" data-khoi="mung"></div></section>
+  <section data-khoi="xn"></section>
+  <footer class="la"><p><span data-t="coDau"></span> &amp; <span data-t="chuRe"></span></p><p class="nho">Ảnh và thiệp bởi LV TEAM</p><img class="sen" src="hinh/dam-sen.webp" alt=""></footer>
+</div>
+<div id="mo" data-nhip="2000"><div class="canh p"></div><div class="canh t"><button id="sap" aria-label="Mở thiệp"><span id="chuLong"></span></button></div><p class="moi" style="z-index:3"><b>Chạm vào hoa sen để mở</b></p></div>
+<script src="du-lieu.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>

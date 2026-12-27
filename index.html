@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp cưới online · LV TEAM</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b201b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..400;1,8..60,200..400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#121512}
+body{min-height:100vh;color:#f3f1ec;font-family:"Source Serif 4",Georgia,serif;font-weight:300;line-height:1.7;text-align:center;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.nen{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 30% 20%,rgba(120,140,120,.16),transparent 55%),radial-gradient(ellipse at 75% 70%,rgba(90,105,90,.14),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 23px,rgba(0,0,0,.25) 23px 26px,transparent 26px 41px,rgba(255,255,255,.02) 41px 47px,transparent 47px 64px),linear-gradient(180deg,#1b201b,#0d0f0d)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{overflow-x:clip}
+.dau{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:20vh}
+@media(orientation:portrait){.dau{padding-top:19vh}}
+.dau img,.dau video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.4) 90%,transparent);mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.4) 90%,transparent);animation:gan 9s ease-out both}
+@keyframes gan{from{transform:scale(1.07)}}
+.dau::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,16,.46),rgba(14,18,16,.38) 50%,rgba(14,18,16,.12) 80%)}
+.dau>div{position:relative;z-index:2;text-shadow:0 1px 26px rgba(10,20,20,.45)}
+.xuong{position:absolute;z-index:2;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);color:inherit;text-decoration:none;font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:20px;line-height:1.25;white-space:nowrap;padding:6px 16px}
+.xuong svg{display:block;width:24px;height:24px;margin:8px auto 0;stroke:currentColor;fill:none;stroke-width:1.2;animation:nhun 2.4s ease-in-out infinite}
+@keyframes nhun{50%{transform:translateY(7px)}}
+.xuong:focus-visible{outline:2px solid #e9dcc0}
+main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 18px 40px}
+header{padding:64px 0 48px}
+.logo{font-weight:200;font-size:clamp(60px,8.6vw,112px);letter-spacing:-.005em;line-height:1}
+.tag{font-weight:300;font-size:clamp(15px,1.5vw,20px);letter-spacing:.32em;margin-top:14px;padding-left:.32em}
+.en{display:block;font-style:italic;font-weight:300;font-size:18px;line-height:1.4;color:#d9c79f;margin-top:8px}
+h1{font-weight:200;font-size:clamp(32px,4.2vw,52px);line-height:1.2;letter-spacing:-.01em;color:#f3f1ec;margin:0 auto 20px;text-wrap:balance}
+header p{font-size:19px;line-height:1.6;color:#d3d0c6;max-width:32em;margin:0 auto;text-wrap:balance}
+.kho{position:relative;--cao:min(80vh,172vw,860px);display:flex;gap:clamp(14px,2.4vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(50% - 50vw);padding:12px max(18px,calc(50vw - var(--cao)/4)) 8px}
+@supports(height:1svh){.kho{--cao:min(80svh,172vw,860px)}}
+.kho::-webkit-scrollbar{display:none}
+.kho a{flex:none;width:calc(var(--cao)/2);scroll-snap-align:center}
+/* Máy tính: xếp hàng 4 mẫu cân giữa, nhiều hơn thì xuống hàng, không phải kéo ngang */
+@media(min-width:900px){.kho{flex-wrap:wrap;justify-content:center;overflow:visible;gap:48px clamp(20px,1.8vw,34px);padding:12px clamp(24px,3vw,60px) 8px}.kho a{width:min(calc(var(--cao)/2),calc((100vw - 2*clamp(24px,3vw,60px) - 3*clamp(20px,1.8vw,34px) - 20px)/4))}}
+.kho b i{font-style:normal;color:#d9c79f;margin-right:.2em}
+@media(min-width:900px){.kho b{font-size:clamp(18px,1.6vw,28px)}}
+@media(min-width:900px) and (max-width:1240px){.kho b i{display:block;margin:0}}
+.so{display:flex;overflow-x:auto;scrollbar-width:none;margin:16px calc(50% - 50vw) 0;padding:0 calc(50vw - 24px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.so::-webkit-scrollbar{display:none}
+.so button{flex:none;width:48px;height:48px;border:0;background:none;color:#b9b4a4;font:inherit;font-size:19px;font-variant-numeric:lining-nums;cursor:pointer;transition:color .3s,font-size .3s}
+.so button.on{color:#f0dfb6;font-size:26px}
+.so button:focus-visible{outline:2px solid #e9dcc0;outline-offset:-6px;border-radius:50%}
+@media(min-width:900px){.so{display:none}}
+.kho a{color:inherit;text-decoration:none;display:block}
+.anh{position:relative;display:block;aspect-ratio:1/2;overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(217,205,184,.45),0 16px 34px rgba(0,0,0,.5);transition:transform .5s,box-shadow .5s}
+.anh img{width:100%;height:100%;object-fit:cover;display:block}
+.anh::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,248,228,.42) 50%,transparent 58%);transform:translateX(-90%);animation:anh 7s ease-in-out infinite}
+.kho a:nth-child(2) .anh::after{animation-delay:.8s}.kho a:nth-child(3) .anh::after{animation-delay:1.6s}.kho a:nth-child(4) .anh::after{animation-delay:2.4s}
+@keyframes anh{0%,55%{transform:translateX(-90%)}85%,100%{transform:translateX(90%)}}
+.kho a:hover .anh{box-shadow:0 0 0 1px #e9dcc0,0 22px 44px rgba(0,0,0,.6)}
+.kho a:focus-visible{outline:2px solid #e9dcc0;outline-offset:6px}
+.kho b{display:block;font-weight:300;font-size:27px;line-height:1.2;white-space:nowrap;margin-top:18px;font-variant-numeric:lining-nums}
+.cach{font-weight:300;font-size:22px;line-height:1.45;margin:64px auto 0;max-width:24em;text-wrap:balance}
+.nhac{margin-top:96px;scroll-margin-top:24px}
+.nhac h2{font-weight:200;font-size:clamp(32px,4.2vw,52px);line-height:1.2;letter-spacing:-.01em}
+.nhac>p{font-size:19px;line-height:1.6;color:#d3d0c6;margin:16px auto 30px;max-width:26em;text-wrap:balance}
+#bai{list-style:none;padding:0;margin:0 auto;max-width:980px;text-align:left}
+@media(min-width:760px){#bai{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:56px}}
+#bai button{width:100%;display:grid;grid-template-columns:48px 52px 1fr;align-items:center;font:inherit;text-align:left;color:inherit;background:linear-gradient(90deg,rgba(217,199,159,.16),rgba(217,199,159,.16)) no-repeat 0 0/calc(var(--p,0)*1%) 100%;border:0;border-top:1px solid rgba(217,199,159,.22);padding:13px 6px;cursor:pointer;min-height:76px}
+#bai i{width:34px;height:34px;border-radius:50%;border:1px solid #d9c79f;display:grid;place-items:center}
+#bai i::before{content:"";border-left:10px solid #d9c79f;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+#bai .on i{background:#d9c79f}#bai .on i::before{border:solid #1c221d;border-width:0 3px;width:10px;height:11px;margin:0}
+#bai em{font-style:normal;font-size:19px;color:#d9c79f;font-variant-numeric:lining-nums}
+#bai b{display:block;font-weight:400;font-size:20px;line-height:1.3}#bai small{display:block;font-size:16px;line-height:1.4;color:#c9c6bb}
+#bai button:hover b{color:#fff}#bai button:focus-visible{outline:2px solid #e9dcc0;outline-offset:-2px}
+.nguon{position:relative;font-size:14px;color:#a9a79d;margin:26px auto 0}.nguon a{color:inherit}
+.cuoi{position:relative;z-index:2;height:62vh;min-height:380px;display:flex;justify-content:center;align-items:flex-start;padding:9vh 24px 0;overflow:hidden}
+.cuoi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:.5;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)}
+.cuoi p{position:relative;font-weight:200;font-size:clamp(30px,4.2vw,52px);line-height:1.25;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 1px 24px rgba(0,0,0,.6)}
+@media(prefers-reduced-motion:reduce){.anh::after,.dau img,.dau video,.xuong svg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="nen"></div><canvas id="sao"></canvas>
+<div class="dau"><picture><source media="(orientation:portrait)" srcset="bia/phim-doc.jpg"><img src="bia/phim-ngang.jpg" alt="Cô dâu chú rể bên bờ biển"></picture><video id="phim" muted loop playsinline preload="auto" aria-hidden="true"></video><div><div class="logo">LV TEAM</div><div class="tag" lang="en">Wedding Photography</div></div>
+  <a class="xuong" href="#chon">Chọn mẫu thiệp<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></div>
+<main id="chon">
+  <header><h1 lang="en">Thank you for choosing us</h1><p>Tụi mình gửi tặng bạn một tấm thiệp cưới online.<small class="en" lang="en">Tap a design to preview your wedding invitation</small></p></header>
+  <div class="kho" id="kho"></div>
+  <div class="so" id="so" aria-label="Chọn nhanh mẫu thiệp"></div>
+  <section class="nhac" id="nhac">
+    <h2 lang="en">Choose your song</h2>
+    <p>Chọn một bài làm nhạc nền cho thiệp. Bạn bấm vào để nghe thử nhé.</p>
+    <ol id="bai"></ol>
+  </section>
+  <p class="cach">Bạn nhắn cho LV TEAM mã thiệp và mã nhạc nha. Ví dụ: LV02, N05.<small class="en" lang="en">Just send us your card and song codes</small></p>
+  <p class="nguon">Nhạc: Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, đã chỉnh âm lượng và độ dài</p>
+</main>
+<div class="cuoi"><img src="bia/cuoi-trang.webp" alt="" loading="lazy"><p lang="en">“Your feelings&nbsp;- Our&nbsp;story.”</p></div>
+<script src="nhac.js"></script>
+<script>
+// Thêm mẫu: thêm 1 tên vào cuối danh sách, rồi thêm mau-N.html và bia/N.webp (N = thứ tự trong danh sách)
+const TEN = ["Rose Letter", "Midnight Velvet", "Lotus Garden", "Love Story", "Olive Grove", "Burgundy Lace", "Blue Porcelain", "Double Joy", "Sunset Sail", "Cherry Blossom", "Golden Deco", "Lavender Hill", "Sunflower Day", "Ocean Shell", "Boarding Pass", "Cinema Roll", "Candy Ribbon", "Vintage Tile", "Lovebirds", "Pine Mist", "Moon River", "Daisy Picnic", "Red Tulip", "Peach Garden", "White Pearl", "Morning Paper", "Mint Butterfly", "Emerald Palace", "Paper Crane", "Pop Love", "Bougainvillea", "Autumn Maple"];
+TEN.forEach((ten, k) => { const i = k + 1; document.getElementById("kho").insertAdjacentHTML("beforeend", `<a href="mau-${i}.html?xem"><span class="anh"><img src="bia/${i}.webp" alt="Mẫu thiệp ${ten}" loading="lazy"></span><b lang="en"><i>LV${String(i).padStart(2, "0")}</i> ${ten}</b></a>`); });
+// Vuốt ngang; bấm chấm để tới thẳng mẫu đó
+const kho = document.getElementById("kho"), the = [...kho.children], nut = the.map((a, i) => { const b = document.createElement("button"); b.textContent = String(i + 1).padStart(2, "0"); b.setAttribute("aria-label", "Xem mẫu " + TEN[i]); b.onclick = () => toi(i, "smooth"); document.getElementById("so").append(b); return b; });
+const toi = (i, behavior) => kho.scrollTo({left: the[i].offsetLeft - (kho.clientWidth - the[i].offsetWidth) / 2, behavior}), giua = () => { const g = kho.scrollLeft + kho.clientWidth / 2; return the.reduce((m, a, i) => Math.abs(a.offsetLeft + a.offsetWidth / 2 - g) < Math.abs(the[m].offsetLeft + the[m].offsetWidth / 2 - g) ? i : m, 0); };
+let cu = -1; const danh = () => { const g = giua(); if (g === cu) return; cu = g; nut.forEach((b, i) => b.classList.toggle("on", i === g)); const o = document.getElementById("so"); o.scrollTo({left: nut[g].offsetLeft - o.offsetLeft - (o.clientWidth - 48) / 2, behavior: "smooth"}); };
+kho.addEventListener("scroll", danh, {passive: true}); danh();
+// Phim nền đầu trang: máy ngang và điện thoại dùng file riêng; máy tắt hiệu ứng thì chỉ thấy ảnh
+const phim = document.getElementById("phim"), doc = matchMedia("(orientation:portrait)");
+phim.addEventListener("playing", () => phim.style.visibility = "");
+const chieu = () => { phim.src = `bia/phim-${doc.matches ? "doc" : "ngang"}.mp4`; phim.muted = true; phim.play().catch(() => phim.style.visibility = "hidden"); };
+if (matchMedia("(prefers-reduced-motion:reduce)").matches) phim.remove(); else { chieu(); doc.addEventListener("change", chieu); new IntersectionObserver(([e]) => e.isIntersecting ? phim.play().catch(() => {}) : phim.pause()).observe(phim); }
+// Nghe thử nhạc: mỗi lúc một bài
+const loa = new Audio(); let dang; loa.preload = "none";
+NHAC.forEach(([ten, nc, ta], i) => { const ma = "N" + String(i + 1).padStart(2, "0"), b = document.createElement("button"), li = document.createElement("li"); b.innerHTML = `<i></i><em>${ma}</em><span><b lang="en">${ten}</b><small>${nc}. ${ta}</small></span>`; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { if (dang === b) return loa.paused ? loa.play() : loa.pause(); if (dang) { dang.classList.remove("on"); dang.style.setProperty("--p", 0); } dang = b; loa.src = `nhac/${ma}.mp3`; loa.play().catch(() => {}); }; li.append(b); document.getElementById("bai").append(li); });
+loa.onplay = loa.onpause = () => { dang.classList.toggle("on", !loa.paused); dang.setAttribute("aria-pressed", !loa.paused); };
+loa.ontimeupdate = () => dang.style.setProperty("--p", loa.currentTime / loa.duration * 100 || 0);
+// Bụi vàng lấp lánh
+const v = document.getElementById("sao"), c = v.getContext("2d"), dung = matchMedia("(prefers-reduced-motion:reduce)").matches; let W, H, S = [];
+const dat = () => { const d = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight; v.width = W * d; v.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); S = Array.from({length: Math.min(110, W * H / 6500)}, () => ({x: Math.random() * W, y: Math.random() * H, r: Math.random() ** 3 * 5 + 1.2, p: Math.random() * 6.3, s: .5 + Math.random() * 1.1})); if (dung) ve(0); };
+const ve = t => { c.clearRect(0, 0, W, H); for (const s of S) { const a = Math.max(0, Math.sin(t / 1000 * s.s + s.p)) ** 3, y = ((s.y - t * .004 * s.s) % H + H) % H, r = s.r * (.5 + a); c.fillStyle = `rgba(244,228,190,${.10 + a * .85})`; c.beginPath(); c.moveTo(s.x, y - r * 1.7); c.quadraticCurveTo(s.x, y, s.x + r * 1.7, y); c.quadraticCurveTo(s.x, y, s.x, y + r * 1.7); c.quadraticCurveTo(s.x, y, s.x - r * 1.7, y); c.quadraticCurveTo(s.x, y, s.x, y - r * 1.7); c.fill(); } if (!dung) requestAnimationFrame(ve); };
+addEventListener("resize", dat); dat(); if (!dung) requestAnimationFrame(ve);
+</script>
+</body>
+</html>

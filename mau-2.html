@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp cưới</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+:root{--giay:#f5ecdc;--muc:#2a3048;--nhat:#676270;--dong:#28345a;--tren:#fbf3e2;--o:#fdf8ee;--vien:#cdb78f;--ngoai:#10162a;--serif:"Cormorant Infant",Georgia,serif}
+.nhung{background:#1a2342 url(hinh/nhung.webp);color:#f7ecd6;--nhat:#d9ccb2;--vien:#a08a60;--dong:#e2c994}
+.bia{height:100vh;height:100svh;min-height:640px;padding:0 20%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.bia h1{font-weight:300;font-size:clamp(58px,17.5vw,80px);line-height:1.08;margin:20px -30% 22px}
+.bia h1 small{display:block;font-size:.5em;font-style:italic}
+.bia .ngay{font-size:24px;line-height:1.35}
+.rem{position:absolute;top:0;bottom:0;left:0;width:51%;background:url(hinh/rem.webp) 0 0/100% 100%;transform-origin:0 0;clip-path:polygon(0 0,100% 0,100% 30%,100% 62%,100% 100%,0 100%);transition:clip-path 2.6s cubic-bezier(.5,0,.2,1),transform 2.6s cubic-bezier(.5,0,.2,1)}
+.boc{position:absolute;inset:0;filter:drop-shadow(0 0 12px rgba(0,0,0,.55));pointer-events:none}
+.boc.p{transform:scaleX(-1)}
+.b1 .rem{transform:scaleX(.66);clip-path:polygon(0 0,100% 0,72% 32%,22% 64%,38% 100%,0 100%)}
+.buoc{position:absolute;left:-46px;top:60%;width:150px;clip-path:inset(0 18% 0 0);opacity:0;transition:opacity .8s 1.7s}
+.b1 .buoc{opacity:1}
+.dien{position:absolute;left:-4%;top:-44px;width:108%;max-width:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+#sap{position:absolute;inset:0;width:100%}
+.dem{padding:20px 0 84px;color:#f7ecd6;--nhat:#d9ccb2;background:#1a2342 url(hinh/nhung.webp)}
+.bang{margin:0 34px;padding:30px 0;border-top:1px solid #a08a60;border-bottom:1px solid #a08a60}
+.bang h2{font-size:44px;margin-bottom:20px;color:#e2c994}
+.truyen{margin:76px 30px 0;padding:152px 14px 0;position:relative;background:none}
+.truyen .no{position:absolute;left:50%;top:-50px;width:240px;transform:translateX(-50%)}
+.lua{position:relative;z-index:2;display:block;width:104%;margin:-52px -2%;max-width:none}
+.khung{position:relative;width:86%;margin:0 auto;aspect-ratio:760/940}
+.khung>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 12px rgba(60,50,30,.4))}
+.khung .oval{position:absolute;inset:11.4% 14.2%}
+#nhanCao{margin-top:22px;font-size:19px}
+.the{background:#f5ecdc;color:#2a3048;--nhat:#676270;--vien:#cdb78f;--dong:#28345a;padding:44px 22px;box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 0 7px #f5ecdc,inset 0 0 0 8px #b99b62}
+.so b{font-variant-numeric:lining-nums}
+footer{padding:110px 24px 60px;text-align:center}
+footer p{font-size:46px;font-weight:300;line-height:1.2}footer .nho{font-size:17px;margin-top:14px}
+</style>
+</head>
+<body class="khoa">
+<div class="may" id="may">
+  <section class="bia nhung"><div class="chu"><p id="loiMo"></p><h1><span data-t="coDau"></span><small>&amp;</small><span data-t="chuRe"></span></h1><p class="ngay" id="ngay"></p><p class="nho" id="amLich"></p></div>
+    <div class="boc"><div class="rem"></div><img class="buoc" src="hinh/no-vang.webp" alt=""></div><div class="boc p"><div class="rem"></div><img class="buoc" src="hinh/no-vang.webp" alt=""></div><img class="dien" src="hinh/lua-nga.webp" alt=""></section>
+  <section class="dem"><div class="bang" data-khoi="dem"></div>
+    <div class="truyen nhung"><img class="no" src="hinh/no-vang.webp" alt=""><div data-khoi="ho"></div></div></section>
+  <img class="lua" src="hinh/lua-reu.webp" alt="">
+  <section id="sCao" style="padding-top:96px;padding-bottom:104px"><div data-khoi="cao" class="cao"></div></section>
+  <img class="lua" src="hinh/lua-nga.webp" alt="">
+  <section class="nhung" id="sLich" style="padding:104px 32px" data-khoi="lich"></section>
+  <img class="lua" src="hinh/lua-reu.webp" alt="">
+  <section id="sNoi" style="padding-top:100px" data-khoi="noi"></section>
+  <section id="sAnh" style="padding:20px 14px 104px" data-khoi="anh"></section>
+  <img class="lua" src="hinh/lua-nga.webp" alt="">
+  <section class="nhung" id="sMung" style="padding:104px 32px"><div class="the" data-khoi="mung"></div></section>
+  <img class="lua" src="hinh/lua-reu.webp" alt="">
+  <section style="padding:100px 32px 104px" data-khoi="xn"></section>
+  <img class="lua" src="hinh/lua-nga.webp" alt="">
+  <footer class="nhung"><p><span data-t="coDau"></span> &amp; <span data-t="chuRe"></span></p><p class="nho">Ảnh và thiệp bởi LV TEAM</p></footer>
+</div>
+<div id="mo" data-nhip="2200"><button id="sap" aria-label="Mở thiệp"></button><p class="moi"><b>Chạm để kéo rèm</b></p></div>
+<script>/* đặt khung cổ quanh ảnh cào */addEventListener("DOMContentLoaded",()=>{const o=document.querySelector("#oval"),k=document.createElement("div");k.className="khung";o.before(k);k.append(o);const i=new Image();i.src="hinh/khung-co.webp";i.alt="";i.style.pointerEvents="none";k.append(i)});</script>
+<script src="du-lieu.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>

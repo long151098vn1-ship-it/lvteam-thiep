@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Khách mời của bạn · LV TEAM</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#1b201b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..400;1,8..60,200..400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#161a17}
+body{min-height:100vh;color:#f3f1ec;font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 23px,rgba(0,0,0,.2) 23px 26px,transparent 26px 64px),linear-gradient(180deg,#1b201b,#101310)}
+main{max-width:680px;margin:0 auto;padding:44px 20px 60px}
+header{text-align:center}
+h1{font-weight:200;font-size:clamp(34px,8vw,50px);line-height:1.15;text-wrap:balance}
+.en{display:block;font-style:italic;color:#d9c79f;font-size:17px;margin-top:6px}
+.tong{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 26px;border-top:1px solid rgba(217,199,159,.35);border-bottom:1px solid rgba(217,199,159,.35);text-align:center}
+.tong div{padding:18px 4px 14px;line-height:1.3;font-size:16px}.tong div+div{border-left:1px solid rgba(217,199,159,.2)}
+.tong b{display:block;font-weight:200;font-size:46px;line-height:1.05;color:#f0dfb6;font-variant-numeric:lining-nums}
+.loc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid rgba(217,199,159,.4);border-radius:3px;padding:9px 16px;min-height:44px}
+button:focus-visible{outline:2px solid #e9dcc0;outline-offset:2px}
+.loc .on{background:#d9c79f;color:#1c221d;border-color:#d9c79f}
+#tai{margin-left:auto}
+ul{list-style:none}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:18px 0;border-bottom:1px solid rgba(217,199,159,.18);overflow-wrap:anywhere}
+li b{font-weight:400;font-size:21px;line-height:1.3}
+li .tt{color:#d9c79f;text-align:right}
+li p{grid-column:1/-1;font-size:18px}
+li small{font-size:15px;color:#b5b2a7;align-self:center}
+li button{border:0;padding:6px 0;font-size:15px;color:#b5b2a7;text-decoration:underline;text-underline-offset:4px;text-align:right}
+li button.chac{color:#f0a493}
+#bao{text-align:center;padding:36px 0;color:#d3d0c6}
+.ghi{margin-top:30px;text-align:center;font-size:15px;color:#b5b2a7;text-wrap:balance}
+@media(max-width:480px){#tai{margin-left:0}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1 id="ten">Khách mời</h1><small class="en" lang="en">Your guest list</small></header>
+  <div class="tong"><div><b id="n1">0</b>người sẽ đến</div><div><b id="n2">0</b>lời xác nhận</div><div><b id="n3">0</b>khách bận</div></div>
+  <div class="loc"><button data-l="" class="on">Tất cả</button><button data-l="co">Sẽ đến</button><button data-l="khong">Bận</button><button id="tai">Tải về Excel</button></div>
+  <p id="bao" role="status">Đang tải…</p><ul id="ds"></ul>
+  <p class="ghi">Link này chỉ dành cho hai bạn, đừng gửi cho khách mời nhé. Lời xác nhận mới có thể hiện chậm khoảng một phút.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s), [, slug, , khoa] = location.pathname.split("/"), API = `/api/khach/${slug}/${khoa}`; let D = [], loc = "";
+const gio = t => new Date(t).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+const the = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+function ve() {
+  const co = D.filter(x => x.den === "co"); $("#n1").textContent = co.reduce((s, x) => s + 1 + x.so, 0); $("#n2").textContent = D.length; $("#n3").textContent = D.length - co.length;
+  const L = D.filter(x => !loc || x.den === loc); $("#bao").hidden = !!L.length; $("#bao").textContent = D.length ? "Chưa có ai ở mục này." : "Chưa có ai xác nhận. Khi khách gửi ở cuối thiệp, tên sẽ hiện ở đây."; $("#tai").hidden = !D.length;
+  $("#ds").replaceChildren(...L.map(x => { const li = the("li"), xoa = the("button", "", "Xoá"); li.append(the("b", "", x.ten), the("span", "tt", x.den === "co" ? (x.so ? `Đến, thêm ${x.so} người` : "Sẽ đến") : "Bận")); if (x.chuc) li.append(the("p", "", x.chuc)); li.append(the("small", "", gio(x.luc)), xoa);
+    xoa.setAttribute("aria-label", "Xoá lời xác nhận của " + x.ten);
+    xoa.onclick = async () => { if (!xoa.classList.contains("chac")) { xoa.classList.add("chac"); xoa.textContent = "Bấm lần nữa để xoá"; setTimeout(() => { xoa.classList.remove("chac"); xoa.textContent = "Xoá"; }, 4000); return; } xoa.textContent = "Đang xoá…"; try { const r = await fetch(`${API}/${x.id}`, {method: "DELETE"}); if (!r.ok) throw 0; D = D.filter(y => y !== x); ve(); } catch { xoa.textContent = "Chưa xoá được, thử lại nhé"; } }; return li; }));
+}
+document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { loc = b.dataset.l; document.querySelectorAll("[data-l]").forEach(y => y.classList.toggle("on", y === b)); ve(); });
+$("#tai").onclick = () => { const o = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; }, s = [["Tên", "Trả lời", "Tổng số người", "Lời chúc", "Lúc gửi"], ...D.map(x => [x.ten, x.den === "co" ? "Sẽ đến" : "Bận", x.den === "co" ? 1 + x.so : 0, x.chuc, gio(x.luc)])].map(h => h.map(o).join(",")).join("\r\n"), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + s], {type: "text/csv"})); a.download = `khach-moi-${slug}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+fetch(API).then(r => r.ok ? r.json() : Promise.reject()).then(r => { D = r.xacNhan.sort((a, b) => b.luc.localeCompare(a.luc)); $("#ten").textContent = r.ten; ve(); }).catch(() => $("#bao").textContent = "Chưa tải được danh sách. Bạn kiểm tra mạng rồi mở lại nhé.");
+</script>
+</body>
+</html>

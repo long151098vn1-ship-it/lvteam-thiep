@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiệp cưới</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ecd4c8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imperial+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
+<style>
+:root{--giay:#f3e2d8;--muc:#5f4339;--nhat:#8a675a;--dong:#a06a50;--xam:#a5796a;--script:"Imperial Script",cursive;--serif:"Cormorant Garamond",Georgia,serif;--tua:var(--script)}
+
+/* Màn mở phong bì */
+#mo .lop{position:absolute;inset:0}
+.trong{background:linear-gradient(180deg,rgba(90,50,38,.6),rgba(90,50,38,.05) 45%);transition:opacity 1s .5s}
+.no{position:absolute;left:50%;top:50%;width:150%;transform:translate(-50%,-43%);transition:transform 1.9s cubic-bezier(.6,0,.25,1),opacity 1.5s .4s;filter:drop-shadow(0 8px 10px rgba(80,40,28,.35))}
+.than{position:absolute;inset:0;filter:drop-shadow(0 -5px 9px rgba(80,40,28,.4));transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+.than i{position:absolute;inset:0;background:url(hinh/phong-bi-hong.webp) center/cover;clip-path:polygon(0 24%,50% 55%,100% 24%,100% 100%,0 100%)}
+.nap{position:absolute;inset:0;transform-origin:50% 0;transition:transform 1.5s cubic-bezier(.55,0,.35,1);filter:drop-shadow(0 7px 9px rgba(80,40,28,.5))}
+.nap i{position:absolute;inset:0;background:url(hinh/phong-bi-hong.webp) center/cover;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,100% 25%,50% 58%,0 25%)}
+.sap{position:absolute;left:50%;top:56%;width:min(42vw,186px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:url(hinh/dau-sap.webp) center/contain no-repeat;filter:drop-shadow(0 6px 7px rgba(60,28,16,.5));display:grid;place-items:center;transition:scale .25s}
+.sap:active{scale:.95}
+.sap span{font-family:var(--script);font-size:min(13.5vw,60px);line-height:1;color:#a96f54;letter-spacing:-.04em;text-shadow:-1px -1px 1px #5d3222,1px 1px 1px #f0c9b2;padding:0 .12em .06em 0}
+#mo.b1 .nap{transform:rotateX(100deg)}
+#mo.b2 .than{transform:translateY(85%)}
+#mo.b2 .trong{opacity:0}
+#mo.b3 .than{transform:translateY(110%)}
+#mo.b3 .trai{transform:translate(-135%,-36%) rotate(-7deg);opacity:0}
+#mo.b3 .phai{transform:translate(35%,-36%) rotate(7deg);opacity:0}
+
+/* Mặt thiệp */
+.bia{height:100vh;height:100svh;min-height:620px;padding:0 19%;display:flex;flex-direction:column;justify-content:center;background:url(hinh/mat-thiep.webp) center/100% 100%}
+.bia>*{opacity:0;transform:translateY(10px);transition:opacity 1.2s,transform 1.2s}
+.hien .bia>*{opacity:1;transform:none}
+.hien .bia>:nth-child(2){transition-delay:.3s}.hien .bia>:nth-child(3){transition-delay:.6s}.hien .bia>:nth-child(4){transition-delay:.9s}
+.bia h1{font-family:var(--script);font-weight:400;font-size:clamp(64px,21vw,96px);line-height:1;margin:22px -20% 26px}
+.bia h1 small{display:block;font-size:.5em;line-height:1.1}
+.bia .ngay{font-size:24px;line-height:1.35}
+
+/* Hai họ */
+
+/* Đếm ngược + cào ảnh */
+.dem{background:var(--xam);color:#fff;padding-bottom:56px}
+.so{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;padding:20px 8px 16px;color:var(--muc);background:linear-gradient(170deg,#fbf1e8,#f0ddd0);box-shadow:0 5px 14px rgba(40,40,60,.3),inset 0 0 0 5px #f6e8dd,inset 0 0 0 6px #d8b9a9}
+.cao{background:#ecd3c6;padding:64px 32px}
+.oval{position:relative;width:min(82%,320px);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;border:7px solid #d9b49a;box-shadow:0 0 0 2px #f9ebe0,0 0 0 3px #b98a70,0 10px 24px rgba(80,50,50,.4);background:#d9c0b4}
+.cao p{margin:28px auto 0;display:table;background:rgba(251,241,232,.92);padding:7px 20px;border-radius:3px;font-size:19px}
+
+/* Lịch trình */
+.hoa{display:block;width:100%;margin-bottom:-1px}
+
+/* Địa điểm */
+.noi{background:url(hinh/phong-bi-hong.webp) center/cover;padding:84px 40px}
+.the{background:#faeee5;padding:52px 26px;box-shadow:0 10px 26px rgba(80,40,28,.4),inset 0 0 0 8px #faeee5,inset 0 0 0 9px #d3ad9c}
+.mau{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.mau i{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 2px 5px rgba(255,255,255,.5),0 3px 6px rgba(80,40,28,.3)}
+
+/* Album */
+.anh{padding-left:14px;padding-right:14px}
+
+/* Mừng cưới, xác nhận */
+.mung{background:var(--xam)}
+.mung .the{padding:46px 22px}
+footer{text-align:center;padding:10px 0 0}
+footer .ten{font-family:var(--script);font-size:50px;line-height:1.1}
+footer p{margin:8px 0 30px}
+#mo{perspective:1500px}
+h2{font-size:64px;font-weight:400}
+.dem .en,.dem h2{color:#fff}.so .en{color:var(--nhat)!important}
+.so{padding:18px 6px 14px}
+.bia .en{font-size:19px}
+</style>
+</head>
+<body class="khoa">
+<div class="may" id="may">
+  <section class="bia"><p id="loiMo"></p><h1><span data-t="coDau"></span><small>&amp;</small><span data-t="chuRe"></span></h1><p class="ngay" id="ngay"></p><p class="nho" id="amLich"></p></section>
+  <section id="sHo" data-khoi="ho"></section>
+  <section class="dem" data-khoi="dem"></section>
+  <section class="cao" id="sCao" data-khoi="cao"></section>
+  <section class="lich" id="sLich" data-khoi="lich"></section>
+  <img class="hoa" src="hinh/dai-hoa.webp" alt="">
+  <section class="noi" id="sNoi"><div class="the" data-khoi="noi"></div></section>
+  <section id="sMau" hidden><h2>Trang phục</h2><p class="nho">Gợi ý vài màu để cùng lên hình thật đẹp</p><div class="mau"></div></section>
+  <section class="anh" id="sAnh" data-khoi="anh"></section>
+  <section class="mung" id="sMung"><div class="the" data-khoi="mung"></div></section>
+  <section data-khoi="xn"></section>
+  <footer><div class="ten"><span data-t="coDau"></span> &amp; <span data-t="chuRe"></span></div><p class="nho">Ảnh và thiệp bởi LV TEAM</p><img class="hoa" src="hinh/dai-hoa.webp" alt=""></footer>
+</div>
+
+<div id="mo">
+  <div class="lop trong"></div>
+  <img class="no trai" src="hinh/no-trai.webp" alt=""><img class="no phai" src="hinh/no-phai.webp" alt="">
+  <div class="than"><i></i></div>
+  <div class="nap"><i></i><button class="sap" id="sap" aria-label="Mở thiệp"><span id="chuLong"></span></button></div>
+  <p class="moi"><b>Chạm vào dấu sáp để mở</b></p>
+</div>
+
+<script src="du-lieu.js"></script>
+<script src="chung.js"></script>
+</body>
+</html>
