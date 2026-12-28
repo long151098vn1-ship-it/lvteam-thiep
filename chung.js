@@ -21,7 +21,7 @@ const KHOI = {
 const EN = {"lễ vu quy": "Bride's family ceremony", "lễ thành hôn": "Wedding ceremony", "lễ gia tiên": "Family altar ceremony", "lễ tân hôn": "Groom's family ceremony", "rước dâu": "Bridal procession", "đón khách": "Welcoming guests", "khai tiệc": "Dinner reception", "làm lễ": "Ceremony", "cắt bánh": "Cake cutting", "tiệc cưới": "Wedding reception", "cô dâu": "Bride", "chú rể": "Groom"};
 const dich = t => EN[t.trim().toLowerCase()] || "", enEl = t => t ? [tao("small", {className: "en", lang: "en", textContent: t})] : [];
 document.querySelectorAll("[data-khoi]").forEach(e => e.innerHTML = KHOI[e.dataset.khoi]);
-document.querySelectorAll("[data-anh]").forEach(e => { const a = e.dataset.anh === "cao" ? T.anhCao : T.album[e.dataset.anh]; if (a) e.src = a; });
+document.querySelectorAll("[data-anh]").forEach(e => { const a = e.dataset.anh === "cao" ? T.anhCao : T.album[e.dataset.anh]; if (a) e.src = a; else e.remove(); });
 document.title = `Thiệp cưới ${T.coDau} & ${T.chuRe}`;
 document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[e.dataset.t] || "");
 if ($("#loiMo")) $("#loiMo").append(T.loiMo || "", ...enEl(T.loiMoEn));
