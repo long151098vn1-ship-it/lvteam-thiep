@@ -80,6 +80,10 @@ header p{font-size:19px;line-height:1.6;color:#d3d0c6;max-width:32em;margin:0 au
 .lh a{display:flex;align-items:center;gap:9px;min-height:44px;color:#e6e2d6;text-decoration:none;font-size:17px;font-weight:300;font-variant-numeric:lining-nums;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .lh a:hover{color:#fff}.lh a:focus-visible{outline:2px solid #e9dcc0;outline-offset:3px}
 .lh svg{width:19px;height:19px;flex:none;fill:none;stroke:#d9c79f;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+/* Khối 3D của từng thiệp: hai cánh bìa mở ra (3d/kho.js) */
+.khoi{position:relative;display:block;transform-style:preserve-3d}
+.cua{position:absolute;top:0;bottom:0;width:50.2%;background-size:200% 100%;backface-visibility:visible;pointer-events:none;filter:drop-shadow(0 0 7px rgba(10,12,8,.45))}
+.cua.t{left:0;transform-origin:0 50%;background-position:0 0;border-radius:4px 0 0 4px}.cua.p{right:0;transform-origin:100% 50%;background-position:100% 0;border-radius:0 4px 4px 0}
 @media(max-width:760px){.cuoi{height:auto;min-height:640px}.lh ul{display:grid;width:max-content;max-width:100%;gap:0}.lh a{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.anh::after,.dau img,.dau video,.xuong svg{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -127,8 +131,9 @@ loa.ontimeupdate = () => dang.style.setProperty("--p", loa.currentTime / loa.dur
 // Bụi vàng lấp lánh
 const v = document.getElementById("sao"), c = v.getContext("2d"), dung = matchMedia("(prefers-reduced-motion:reduce)").matches; let W, H, S = [];
 const dat = () => { const d = Math.min(devicePixelRatio, 2); W = innerWidth; H = innerHeight; v.width = W * d; v.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); S = Array.from({length: Math.min(110, W * H / 6500)}, () => ({x: Math.random() * W, y: Math.random() * H, r: Math.random() ** 3 * 5 + 1.2, p: Math.random() * 6.3, s: .5 + Math.random() * 1.1})); if (dung) ve(0); };
-const ve = t => { c.clearRect(0, 0, W, H); for (const s of S) { const a = Math.max(0, Math.sin(t / 1000 * s.s + s.p)) ** 3, y = ((s.y - t * .004 * s.s) % H + H) % H, r = s.r * (.5 + a); c.fillStyle = `rgba(244,228,190,${.10 + a * .85})`; c.beginPath(); c.moveTo(s.x, y - r * 1.7); c.quadraticCurveTo(s.x, y, s.x + r * 1.7, y); c.quadraticCurveTo(s.x, y, s.x, y + r * 1.7); c.quadraticCurveTo(s.x, y, s.x - r * 1.7, y); c.quadraticCurveTo(s.x, y, s.x, y - r * 1.7); c.fill(); } if (!dung) requestAnimationFrame(ve); };
+const ve = t => { c.clearRect(0, 0, W, H); for (const s of S) { const a = Math.max(0, Math.sin(t / 1000 * s.s + s.p)) ** 3, y = ((s.y - t * .004 * s.s - scrollY * s.r * .045) % H + H) % H, r = s.r * (.5 + a); c.fillStyle = `rgba(244,228,190,${.10 + a * .85})`; c.beginPath(); c.moveTo(s.x, y - r * 1.7); c.quadraticCurveTo(s.x, y, s.x + r * 1.7, y); c.quadraticCurveTo(s.x, y, s.x, y + r * 1.7); c.quadraticCurveTo(s.x, y, s.x - r * 1.7, y); c.quadraticCurveTo(s.x, y, s.x, y - r * 1.7); c.fill(); } if (!dung) requestAnimationFrame(ve); };
 addEventListener("resize", dat); dat(); if (!dung) requestAnimationFrame(ve);
 </script>
+<script src="3d/gsap.min.js"></script><script src="3d/ScrollTrigger.min.js"></script><script src="3d/kho.js"></script>
 </body>
 </html>

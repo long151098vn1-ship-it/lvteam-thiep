@@ -109,3 +109,6 @@ document.fonts.ready.then(vua); addEventListener("resize", vua);
 // Tên ba mẹ: mỗi người gọn một dòng, dài thì thu nhỏ dần, quá dài mới xuống dòng
 const vuaHo = () => { const S = [...document.querySelectorAll(".ho [data-t]")]; if (!S.length) return; S.forEach(s => { s.style.fontSize = ""; s.style.whiteSpace = "pre"; }); let c = parseFloat(getComputedStyle(S[0]).fontSize); const tran = () => S.some(s => s.scrollWidth > s.clientWidth + 1); while (tran() && c > 15) { c -= .5; S.forEach(s => s.style.fontSize = c + "px"); } if (tran()) S.forEach(s => { s.style.whiteSpace = ""; s.style.fontSize = ""; }); };
 document.fonts.ready.then(vuaHo); addEventListener("resize", vuaHo);
+
+// Chuyển động 3D: nạp sau cùng, theo đúng thứ tự. Lỗi mạng thì thiệp vẫn hiện bình thường
+["gsap.min.js", "ScrollTrigger.min.js", "thiep.js"].forEach(f => document.head.append(tao("script", {src: "3d/" + f, async: false})));
